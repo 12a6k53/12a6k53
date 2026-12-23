@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HK1</title>
+    <meta name="description"
+        content="Ôn thi cuối học kì 1 Tiếng Anh 12 (Global Success): luyện đề 50 phút, luyện từng dạng, flashcard, ngữ pháp và sổ tay lỗi sai.">
+    <meta name="theme-color" content="#fdfdfe">
+    <link rel="icon" type="image/png" href="assets/hocmai-logo.png">
+    <!-- Font được lưu cục bộ trong thư mục fonts/ (tải từ Google Fonts) để trang chạy offline. -->
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/fonts-ag.css">
+    <link rel="stylesheet" href="css/antigravity.css">
+    <noscript>
+        <style>
+            .type-ghost {
+                visibility: visible
+            }
+
+            .type-live {
+                display: none
+            }
+        </style>
+    </noscript>
+</head>
+
+<body>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+
+    <!-- Thanh điều hướng nổi kiểu Antigravity -->
+    <header class="site-header" id="siteHeader">
+        <div class="header-wrap">
+            <div class="header-bar" id="headerBar">
+                <a href="#top" class="brand" id="brand" aria-label="ÔN TẬP TIẾNG ANH — lên đầu trang">
+                    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="prismGrad" x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#2b82ff" />
+                                <stop offset="38%" stop-color="#34c476" />
+                                <stop offset="70%" stop-color="#ffd43b" />
+                                <stop offset="100%" stop-color="#ff7684" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span class="brand-name">12A6</span>
+                </a>
+                <div class="head-actions">
+                    <button class="theme-btn" id="sfxBtn" type="button" aria-pressed="true" title="Bật/tắt âm thanh">
+                        <span aria-hidden="true" id="sfxIco">🔊</span>
+                        <span id="sfxTxt">Âm thanh</span>
+                    </button>
+                    <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false">
+                        <span aria-hidden="true" id="themeIco">🌙</span>
+                        <span id="themeTxt">Chế độ Cày Đêm</span>
+                    </button>
+                    <button class="btn primary sm head-cta" id="ctaStart" type="button">
+                        <span class="cta-long">Vào phòng thi</span><span class="cta-short">Vào thi</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <header class="hero" id="top">
+        <canvas id="particles" class="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="wrap hero-wrap">
+            <div class="hero-inner">
+                <div class="hero-pills">
+                    <span class="hero-pill goal">
+                        <span> chinh phục 7+ Tiếng Anh</span>
+                    </span>
+                </div>
+
+                <h1 class="hero-title type-wrap" aria-label="ÔN TẬP TIẾNG ANH">
+                    <span class="type-ghost">ÔN TẬP TIẾNG ANH</span>
+                    <span class="type-live" id="heroLive" aria-hidden="true" data-text="ÔN TẬP TIẾNG ANH"></span>
+                </h1>
+
+                <p class="tag-sub">Ôn thi cuối học kì 1 Tiếng Anh 12, bám sát Global Success. Làm đề, luyện từng dạng,
+                    cày flashcard và sửa lỗi sai.</p>
+
+                <div class="hero-cta">
+                    <button type="button" class="btn primary btn-lg" id="heroStart">
+                        Vào phòng thi 50 phút
+                        <svg viewBox="0 0 14 14" aria-hidden="true">
+                            <path d="M3 11 11 3M11 3H5M11 3v6" fill="none" stroke="currentColor" stroke-width="1.6"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <button type="button" class="btn btn-lg" id="heroSkill">
+                        <svg viewBox="0 0 16 16" aria-hidden="true">
+                            <rect x="2" y="3" width="12" height="10" rx="2.4" fill="none" stroke="currentColor"
+                                stroke-width="1.4" />
+                            <path d="M2 6.2h12M5 9h2.4M9.4 9h1.8" fill="none" stroke="currentColor" stroke-width="1.4"
+                                stroke-linecap="round" />
+                        </svg>
+                        Luyện từng dạng bài
+                    </button>
+                </div>
+
+                <p class="hero-meta">Đề 01 · Đề 02 · 40 câu / 50 phút · Chấm điểm &amp; lời giải ngay</p>
+            </div>
+
+            <!-- Bảng điều khiển -->
+            <div class="bento">
+                <section class="bt burn-card" id="do-chay" aria-label="Độ cháy của 2K9">
+                    <div class="win-bar" aria-hidden="true">
+                        <span class="dot d-red"></span><span class="dot d-yellow"></span><span
+                            class="dot d-green"></span>
+                        <span class="win-title">12a6 · mission control</span>
+                    </div>
+                    <div class="burn-body">
+                        <div class="burn-head">
+                            <span class="flame" id="flame" aria-hidden="true">🔥</span>
+                            <h2>Chuỗi</h2>
+                            <span class="burn-lv" id="burnLv">Chưa nhóm lửa</span>
+                        </div>
+                        <div class="burn-grid">
+                            <div class="tile t-done" id="tDone">
+                                <small>Số câu đã làm</small>
+                                <b id="stDone">0</b>
+                                <em>tổng lượt trả lời</em>
+                            </div>
+                            <div class="tile t-acc" id="tAcc">
+                                <small>Độ chính xác</small>
+                                <b id="stAcc">0%</b>
+                                <em>trên mọi câu đã làm</em>
+                            </div>
+                            <div class="tile t-streak" id="tStreak">
+                                <small>Combo Streak</small>
+                                <b id="stStreak">0</b>
+                                <em>kỷ lục <span id="stBest">0</span></em>
+                            </div>
+                        </div>
+                        <div class="burn-bar" role="progressbar" aria-label="Độ cháy" aria-valuemin="0"
+                            aria-valuemax="10" aria-valuenow="0" id="burnBar">
+                            <i id="burnFill"></i>
+                        </div>
+                        <div class="burn-foot">
+                            <span>Làm đúng liên tiếp 10 câu.</span>
+                            <button class="link-btn" id="stReset" type="button">Đặt lại</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav" aria-label="Điều hướng chính">
+        <div class="wrap">
+            <div class="nav-in" role="tablist">
+                <button class="pill" role="tab" data-view="exam" aria-selected="true">Phòng Luyện Đề</button>
+                <button class="pill" role="tab" data-view="skill" aria-selected="false">Luyện Từng Dạng Bài</button>
+                <button class="pill" role="tab" data-view="cards" aria-selected="false">Flashcard Ăn Điểm</button>
+                <button class="pill" role="tab" data-view="grammar" aria-selected="false">
+                    Ngữ Pháp &amp; Sổ Tay Lỗi Sai<span class="cnt" id="wrongCnt" hidden>0</span>
+                </button>
+                <button class="pill" role="tab" data-view="speaking" aria-selected="false">Luyện Speaking</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="wrap">
+            <section class="view" id="view-exam" aria-label="Phòng luyện đề"></section>
+            <section class="view" id="view-skill" aria-label="Luyện từng dạng bài" hidden></section>
+            <section class="view" id="view-cards" aria-label="Flashcard từ vựng" hidden></section>
+            <section class="view" id="view-grammar" aria-label="Ngữ pháp và sổ tay lỗi sai" hidden></section>
+            <section class="view" id="view-speaking" aria-label="Luyện nói Speaking" hidden></section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="foot-top">
+                <div class="foot-brand">
+                    <div>
+                        <p class="foot-name">Ôn Tiếng Anh</p>
+                        <p class="foot-desc">Ôn thi HK1 Tiếng Anh 12 cùng 12A6 — làm đề, luyện từng dạng, flashcard và
+                            sổ tay lỗi sai.</p>
+                    </div>
+                </div>
+            </div>
+            <p class="src-note">Câu hỏi và lời giải dựa trên đề ôn tập Cuối học kì I của HOCMAI và các nguồn tài liệu
+                IELTS.</p>
+            <div class="footer-display" aria-hidden="true">12A6</div>
+            <div class="foot-bottom">
+                <span>© 2026 12A6 · THPT Thai Phuc</span>
+                <span class="foot-links">Đề 01 · Đề 02 · Flashcard · Ngữ pháp · Dạng Mẫu Speaking</span>
+            </div>
+        </div>
+    </footer>
+
+    <div class="overlay" id="overlay" hidden>
+        <div class="modal card glass" role="dialog" aria-modal="true" aria-labelledby="mTitle" id="modal"></div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Dữ liệu đề thi, flashcard, ngữ pháp + ảnh (assets/) -->
+    <script src="js/data.js"></script>
+    <!-- Dữ liệu Speaking Unit 1–5 (Global Success 12) -->
+    <script src="js/speaking-data.js"></script>
+    <!-- Toàn bộ logic giao diện: làm bài, chấm điểm, flashcard, sổ tay lỗi sai -->
+    <script src="js/app.js"></script>
+    <!-- Hiệu ứng giao diện Antigravity: gõ chữ, hạt bay, CTA, header -->
+    <script src="js/antigravity.js"></script>
+</body>
+
+</html>
