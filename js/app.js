@@ -420,7 +420,7 @@
         const ok = chosen === q.ans;
         const verdict = label || (chosen ? (ok ? rnd(CHEER_OK) : rnd(CHEER_NO)) : 'Câu này bạn chưa chọn đáp án.');
         const e = $('.exp', card);
-        e.innerHTML = `<div class="exp-head"><span class="exp-ico">${TEACHER_ICON}</span><div><h5>Hướng dẫn giải của Ms Ngọc Sofia</h5><p class="verdict ${label || ok ? 'ok' : 'bad'}">${esc(verdict)}</p></div></div>
+        e.innerHTML = `<div class="exp-head"><span class="exp-ico">${TEACHER_ICON}</span><div><h5>Hướng dẫn giải chi tiết</h5><p class="verdict ${label || ok ? 'ok' : 'bad'}">${esc(verdict)}</p></div></div>
 <div class="exp-ans">Đáp án đúng: ${q.ans}. ${esc(q.opts[L.indexOf(q.ans)])}</div>
 ${q.tr ? `<section><h6>Tạm dịch</h6><p>${esc(q.tr)}</p></section>` : ''}
 <section><h6>Cấu trúc / Từ vựng ăn điểm</h6><p><span class="pt">${esc(q.tag)}</span></p></section>
@@ -490,7 +490,7 @@ ${q.lines ? `<div class="lines">${q.lines.map(l => `<div>${esc(l)}</div>`).join(
             if (peek) {
                 const ex = $('.exp', card);
                 if (ex.hidden) {
-                    fillExp(card, q, null, 'Lời giải tham khảo của cô Sofia.');
+                    fillExp(card, q, null, 'Lời giải tham khảo.');
                 } else
                     ex.hidden = true;
                 return;
@@ -608,8 +608,8 @@ ${q.lines ? `<div class="lines">${q.lines.map(l => `<div>${esc(l)}</div>`).join(
 <p class="best">${best[ex.id] != null ? `Điểm cao nhất của bạn: ${best[ex.id]}/10` : 'Bạn chưa làm đề này.'}</p>
 <button class="btn primary" data-start="${ex.id}">Vào phòng thi ${ex.duration} phút</button></article>`);
         if (!EXAM_DATA.some(e => e.id === 'de02'))
-            cards.push(`<article class="card exam-card pending"><h3>Đề số 02</h3><p>Cô Sofia đang chuẩn bị đề này, sẽ có mặt ở lượt cập nhật tiếp theo.</p><button class="btn" disabled>Sắp ra mắt</button></article>`);
-        vExam.innerHTML = `<h2 class="vt">Phòng Luyện Đề</h2><p class="lead">Mock test ${EXAM_DATA[0].duration} phút giống đề thật: 4 phần, bài đọc cố định bên trái, câu hỏi cuộn bên phải. Nộp bài là có điểm và lời giải chi tiết của cô Sofia ngay.</p><div class="picker">${cards.join('')}</div>`;
+            cards.push(`<article class="card exam-card pending"><h3>Đề số 02</h3><p>Đề này đang được chuẩn bị, sẽ có mặt ở lượt cập nhật tiếp theo.</p><button class="btn" disabled>Sắp ra mắt</button></article>`);
+        vExam.innerHTML = `<h2 class="vt">Phòng Luyện Đề</h2><p class="lead">Mock test ${EXAM_DATA[0].duration} phút giống đề thật: 4 phần, bài đọc cố định bên trái, câu hỏi cuộn bên phải. Nộp bài là có điểm và lời giải chi tiết ngay.</p><div class="picker">${cards.join('')}</div>`;
     }
     vExam.addEventListener('click', e => {
         const s = e.target.closest('[data-start]');
@@ -886,7 +886,7 @@ ${q.lines ? `<div class="lines">${q.lines.map(l => `<div>${esc(l)}</div>`).join(
     function showResult(timeUp) {
         const r = S.res
             , s = r.score;
-        const msg = s >= 9 ? 'Đỉnh nóc kịch trần! Cô Sofia chấm bạn điểm 10 về độ chiến luôn!' : s >= 8 ? 'Quá đỉnh! Chỉ còn vài cái bẫy nhỏ nữa là out trình đề thi.' : s >= 6.5 ? 'Ổn áp rồi! Vào Sổ tay lỗi sai xử nốt mấy câu còn lại là lên level.' : s >= 5 ? 'Suýt trúng rồi, check lại bẫy ngữ pháp cùng cô Sofia nhé!' : 'Chưa sao đâu, mình cày lại cùng cô Sofia: đọc lời giải từng câu rồi ôn flashcard nha!';
+        const msg = s >= 9 ? 'Đỉnh nóc kịch trần! Bạn đạt điểm tuyệt đối về độ chiến luôn!' : s >= 8 ? 'Quá đỉnh! Chỉ còn vài cái bẫy nhỏ nữa là out trình đề thi.' : s >= 6.5 ? 'Ổn áp rồi! Vào Sổ tay lỗi sai xử nốt mấy câu còn lại là lên level.' : s >= 5 ? 'Suýt trúng rồi, check lại bẫy ngữ pháp nhé!' : 'Chưa sao đâu, mình cày lại: đọc lời giải từng câu rồi ôn flashcard nha!';
         showModal(`<h3 id="mTitle">${timeUp ? 'Hết giờ! Bài đã được nộp tự động' : 'Kết quả của bạn'}</h3><div class="big-score">${s}<small>/10</small></div><p><b>${r.c}/${S.ex.total}</b> câu đúng</p><p>${esc(msg)}</p>
 <div class="breakdown">${S.ex.parts.map((p, i) => `<div class="bd"><span>${esc(p.name)} (câu ${p.range})</span><span>${r.per[i].c}/${r.per[i].t}</span></div>`).join('')}</div>
 <div class="btns"><button class="btn primary" data-m="review">Xem lời giải chi tiết</button>${wrong.length ? `<button class="btn lemon" data-m="notebook">Sổ tay lỗi sai (${wrong.length})</button>` : ''}<button class="btn" data-m="retry">Làm lại đề</button></div>`);
@@ -896,7 +896,7 @@ ${q.lines ? `<div class="lines">${q.lines.map(l => `<div>${esc(l)}</div>`).join(
     const vSkill = $('#view-skill');
     let skillSel = 'order';
     function renderSkill() {
-        vSkill.innerHTML = `<h2 class="vt">Luyện Từng Dạng Bài</h2><p class="lead">Chọn đúng dạng em đang "cá đuối". Bấm đáp án là biết đúng sai liền, lời giải của cô Ngọc Sofia hiện ngay bên dưới. Câu sai "tự giác" chui vào Sổ tay lỗi sai.</p>
+        vSkill.innerHTML = `<h2 class="vt">Luyện Từng Dạng Bài</h2><p class="lead">Chọn đúng dạng em đang "cá đuối". Bấm đáp án là biết đúng sai liền, lời giải chi tiết hiện ngay bên dưới. Câu sai "tự giác" chui vào Sổ tay lỗi sai.</p>
 <div class="chips" role="group" aria-label="Lọc dạng bài">${['all', ...Object.keys(SKILLS)].map(k => `<button class="chip" data-sk="${k}" aria-pressed="${k === skillSel}">${k === 'all' ? 'Tất cả các dạng' : SKILLS[k]}</button>`).join('')}</div>
 <p class="kbd-hint"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> hoặc <kbd>A</kbd><kbd>B</kbd><kbd>C</kbd><kbd>D</kbd> để chọn đáp án nhanh.</p><div id="skillList"></div>`;
         const box = $('#skillList');
