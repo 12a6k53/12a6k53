@@ -470,8 +470,8 @@ const GRAMMAR = [{
     trap: 'Tìm câu mở đầu (câu có tính khái quát, không có từ nối) và câu kết (giải pháp / Ultimately) trước.'
 }];
 
-/* ===== Lời động viên kiểu cô Sofia ===== */
-const CHEER_OK = ['Đỉnh nóc kịch trần!', 'Chuẩn bài không cần chỉnh!', 'Quá đỉnh, cô Sofia tự hào!', 'Xử gọn trong một nốt nhạc!', 'Out trình câu này luôn!'];
-const CHEER_NO = ['Suýt trúng rồi, check lại bẫy ngữ pháp cùng cô Sofia nhé!', 'Ui, dính bẫy rồi! Đọc lời giải của cô Sofia rồi mình lấy lại nha.', 'Chưa tới nhưng gần lắm, câu này đã vào Sổ tay lỗi sai để mình cày lại!'];
+/* ===== Lời động viên ===== */
+const CHEER_OK = ['Đỉnh nóc kịch trần!', 'Chuẩn bài không cần chỉnh!', 'Quá đỉnh luôn!', 'Xử gọn trong một nốt nhạc!', 'Out trình câu này luôn!'];
+const CHEER_NO = ['Suýt trúng rồi, check lại bẫy ngữ pháp nhé!', 'Ui, dính bẫy rồi! Đọc lời giải rồi mình lấy lại nha.', 'Chưa tới nhưng gần lắm, câu này đã vào Sổ tay lỗi sai để mình cày lại!'];
 const QR_IMG = 'assets/qr-tiktok.png';
 const HOCMAI_LOGO = 'assets/hocmai-logo.png';
